@@ -7,7 +7,7 @@
 <body>
 <h2>List of all users</h2>
 
-<a th:href="@{/users/new}">Add a new user</a>
+<a th:href="@{/admin/new}">Add a new user</a>
 <br/><br/>
 
 <table border="1" cellpadding="10">
@@ -16,6 +16,7 @@
         <th>Name</th>
         <th>Last name</th>
         <th>Email</th>
+        <th>Roles</th>
         <th>Actions</th>
     </tr>
     <tr th:each="user : ${users}">
@@ -24,13 +25,20 @@
         <td th:text="${user.lastName}">Johnson</td>
         <td th:text="${user.email}">john@example.com</td>
         <td>
-            <a th:href="@{/users/{id}/edit(id=${user.id})}">Edit</a>
+            <span th:each="role : ${user.roles}" th:text="${role.name} + ' '"></span>
+        </td>
+        <td>
+            <a th:href="@{/admin/{id}/edit(id=${user.id})}">Edit</a>
 
-            <form th:action="@{/users/{id}(id=${user.id})}" th:method="delete" style="display:inline;">
+            <form th:action="@{/admin/{id}(id=${user.id})}" th:method="delete" style="display:inline;">
                 <input type="submit" value="Delete"/>
             </form>
         </td>
     </tr>
 </table>
+<br/>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
 </body>
 </html>

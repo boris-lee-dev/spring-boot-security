@@ -7,7 +7,7 @@
 <body>
 <h2>Create User</h2>
 
-<form th:method="POST" th:action="@{/users}" th:object="${user}">
+<form th:method="POST" th:action="@{/admin}" th:object="${user}">
     <div>
         <label for="name">Name:</label>
         <input type="text" id="name" th:field="*{name}"/>
@@ -26,10 +26,27 @@
         <div style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}">Error email</div>
     </div>
 
+    <div>
+        <label for="password">Password:</label>
+        <input type="password" id="password" th:field="*{password}" required/>
+    </div>
+
+    <div th:if="${allRoles != null}">
+        <label>Roles:</label>
+        <div th:each="role : ${allRoles}">
+            <input type="checkbox" th:field="*{roles}" th:value="${role.id}"/>
+            <span th:text="${role.name}">ROLE_USER</span>
+        </div>
+    </div>
+
     <br/>
     <button type="submit">Create</button>
 </form>
 <br/>
-<a th:href="@{/users}">Back to list</a>
+<a th:href="@{/admin}">Back to list</a>
+<br/><br/>
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
 </body>
 </html>
