@@ -13,6 +13,8 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import org.example.springbootcrudweb.springbootcrud.validation.OnCreate;
+import org.example.springbootcrudweb.springbootcrud.validation.OnUpdate;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -28,24 +30,24 @@ public class User implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Name field is required")
-    @Size(min = 2, max = 50, message = "The name must contain between 2 and 50 characters")
+    @NotBlank(groups = {OnCreate.class, OnUpdate.class}, message = "Name field is required")
+    @Size(groups = {OnCreate.class, OnUpdate.class}, min = 2, max = 50, message = "The name must contain between 2 and 50 characters")
     @Column(name = "name", nullable = false)
     private String name;
 
-    @NotBlank(message = "Last name field is required")
-    @Size(min = 2, max = 50, message = "The last name must contain between 2 and 50 characters")
+    @NotBlank(groups = {OnCreate.class, OnUpdate.class}, message = "Last name field is required")
+    @Size(groups = {OnCreate.class, OnUpdate.class}, min = 2, max = 50, message = "The last name must contain between 2 and 50 characters")
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @NotBlank(message = "Email field is required")
-    @Email(message = "Enter a valid email address")
-    @Size(max = 100, message = "The email must not exceed 100 characters")
+    @NotBlank(groups = {OnCreate.class, OnUpdate.class}, message = "Email field is required")
+    @Email(groups = {OnCreate.class, OnUpdate.class}, message = "Enter a valid email address")
+    @Size(groups = {OnCreate.class, OnUpdate.class}, max = 100, message = "The email must not exceed 100 characters")
     @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    @NotBlank(message = "Password field is required")
-    @Size(max = 250)
+    @NotBlank(groups = OnCreate.class, message = "Password field is required")
+    @Size(max = 250, groups = {OnCreate.class, OnUpdate.class})
     @Column(name = "password", nullable = false)
     private String password;
 

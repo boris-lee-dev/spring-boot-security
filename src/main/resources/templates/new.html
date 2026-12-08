@@ -28,7 +28,8 @@
 
     <div>
         <label for="password">Password:</label>
-        <input type="password" id="password" th:field="*{password}" required/>
+        <input type="password" id="password" th:field="*{password}"/>
+        <div style="color:red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error password</div>
     </div>
 
     <div th:if="${allRoles != null}">
@@ -44,9 +45,5 @@
 </form>
 <br/>
 <a th:href="@{/admin}">Back to list</a>
-<br/><br/>
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Logout</button>
-</form>
 </body>
 </html>

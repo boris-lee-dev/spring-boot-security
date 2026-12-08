@@ -31,6 +31,7 @@
     <div>
         <label for="password">Password (leave blank to keep current):</label>
         <input type="password" id="password" th:field="*{password}"/>
+        <div style="color:red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}">Error password</div>
     </div>
 
     <div th:if="${allRoles != null}">
